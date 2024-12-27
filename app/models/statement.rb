@@ -1,6 +1,4 @@
 class Statement
-  OUTPUT_HEADERS = %w[Date Vendor Category Amount]
-
   def initialize(csv_file)
     @csv_file = csv_file
   end
@@ -9,8 +7,8 @@ class Statement
     false
   end
 
-  def parse_transactions(dry_run: false)
-    @csv_file.each do |row|
+  def parse_and_create_transactions(make_changes: true)
+    @csv_file.each_with_object([]) do |row, transactions|
       next if row[amount_header].nil?
       desc = row[vendor_header]
       amount = row[amount_header].to_f
@@ -20,10 +18,11 @@ class Statement
         description: desc
       )
       txn.vendor = Vendor.partial_find(desc) || Vendor.create!(description: desc)
-      if dry_run
-        puts "Creating: #{txn.happened_on} - (#{txn.vendor&.category&.name}) #{txn.description}"
-      else
+      if make_changes
         txn.save!
+        transactions << txn
+      else
+        Rails.logger.info "Creating: #{txn.happened_on} - (#{txn.vendor&.category&.name}) #{txn.description}"
       end
     end
   end
