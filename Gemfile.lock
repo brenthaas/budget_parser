@@ -179,7 +179,11 @@ GEM
     parser (3.3.6.0)
       ast (~> 2.4.1)
       racc
-    pg (1.5.9)
+    pg (1.6.3)
+    pg (1.6.3-aarch64-linux)
+    pg (1.6.3-arm64-darwin)
+    pg (1.6.3-x86_64-darwin)
+    pg (1.6.3-x86_64-linux)
     propshaft (1.1.0)
       actionpack (>= 7.0.0)
       activesupport (>= 7.0.0)
@@ -357,7 +361,7 @@ DEPENDENCIES
   factory_bot
   jbuilder
   kamal
-  pg (~> 1.1)
+  pg (~> 1.6)
   propshaft
   pry-doc
   pry-rails
